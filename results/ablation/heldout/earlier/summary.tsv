@@ -1,0 +1,68 @@
+sweep	variant	traces_sr50	traces_sr90	sr_exact_max	sr_close_max	pow2_at_max	pow2_worst	pois
+k_coarse	k_coarse_0	nan	nan	0.01	0.01	0	0.00333333	518 569 622 657 737
+k_coarse	k_coarse_4	nan	nan	0.16	0.17	0.05	0.05	518 569 622 657 737
+k_coarse	k_coarse_8*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+k_coarse	k_coarse_12	28	nan	0.86	0.86	0.13	0.143333	518 569 622 657 737
+k_coarse	k_coarse_16	39	nan	0.82	0.82	0.13	0.13	518 569 622 657 737
+k_coarse	k_coarse_23	62	nan	0.74	0.75	0.13	0.13	518 569 622 657 737
+k_fine	k_fine_8	nan	nan	0.15	0.18	0.01	0.02	518 569 622 657 737
+k_fine	k_fine_11	85	nan	0.52	0.55	0.09	0.0966667	518 569 622 657 737
+k_fine	k_fine_14*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+k_fine	k_fine_17	45	nan	0.82	0.82	0.13	0.13	518 569 622 657 737
+k_fine	k_fine_20	45	nan	0.82	0.82	0.13	0.13	518 569 622 657 737
+k_fine	k_fine_23	53	nan	0.79	0.79	0.13	0.13	518 569 622 657 737
+k_exact	k_exact_14	nan	nan	0	0.52	0	0	518 569 622 657 737
+k_exact	k_exact_17	nan	nan	0.08	0.71	0.02	0.02	518 569 622 657 737
+k_exact	k_exact_20	100	nan	0.5	0.75	0.11	0.11	518 569 622 657 737
+k_exact	k_exact_23*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+n_pois	n_pois_1	53	nan	0.78	0.78	0.09	0.103333	657
+n_pois	n_pois_2	53	nan	0.75	0.75	0.15	0.156667	569 657
+n_pois	n_pois_3	53	nan	0.73	0.73	0.15	0.153333	569 622 657
+n_pois	n_pois_5*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+n_pois	n_pois_8	33	nan	0.87	0.87	0.13	0.143333	518 569 622 657 701 737 758 934
+n_pois	n_pois_12	28	73	0.99	0.99	0	0.0633333	481 518 569 602 622 657 677 701 737 758 804 934
+n_pois	n_pois_20	28	73	0.93	0.93	0.01	0.0433333	481 518 543 569 602 622 657 677 701 737 758 780 804 824 855 875 904 934 968 989
+poi_min_dist	poi_min_dist_1	45	nan	0.89	0.89	0.01	0.0266667	569 573 622 653 657
+poi_min_dist	poi_min_dist_5	45	nan	0.8	0.8	0.13	0.13	569 622 657 662 737
+poi_min_dist	poi_min_dist_10	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+poi_min_dist	poi_min_dist_20*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+poi_min_dist	poi_min_dist_40	45	nan	0.8	0.8	0.13	0.14	518 569 657 737 934
+covariance	covariance_pooled*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+covariance	covariance_diagonal	53	nan	0.7	0.7	0.21	0.21	518 569 622 657 737
+covariance	covariance_per_class	45	nan	0.79	0.79	0.14	0.14	518 569 622 657 737
+min_count	min_count_5	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+min_count	min_count_30*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+min_count	min_count_100	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+min_count	min_count_300	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+min_count	min_count_1000	53	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+n_profile	n_profile_1000	45	nan	0.8	0.81	0.13	0.13	517 569 622 657 737
+n_profile	n_profile_2000	53	nan	0.66	0.66	0.27	0.27	517 569 622 657 737
+n_profile	n_profile_5000	53	nan	0.68	0.68	0.25	0.25	517 569 622 657 737
+n_profile	n_profile_10000	53	nan	0.74	0.74	0.19	0.19	517 569 622 657 737
+n_profile	n_profile_20000	45	nan	0.76	0.76	0.15	0.15	517 569 622 657 737
+n_profile	n_profile_50000	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+stages	coarse_fine_exact*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+stages	coarse_exact	nan	nan	0.17	0.21	0.02	0.0233333	518 569 622 657 737
+stages	coarse_fine	nan	nan	0	0.35	0.01	0.0166667	518 569 622 657 737
+stages	coarse_only	nan	nan	0	0.05	0	0	518 569 622 657 737
+n_finalists	n_finalists_1	nan	nan	0.47	0.48	0.07	0.07	518 569 622 657 737
+n_finalists	n_finalists_2	73	nan	0.65	0.65	0.13	0.13	518 569 622 657 737
+n_finalists	n_finalists_3	62	nan	0.75	0.75	0.13	0.13	518 569 622 657 737
+n_finalists	n_finalists_6*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+n_finalists	n_finalists_10	45	nan	0.79	0.79	0.13	0.13	518 569 622 657 737
+coarse_step	coarse_step_0.01	39	nan	0.81	0.81	0.12	0.123333	518 569 622 657 737
+coarse_step	coarse_step_0.001	39	nan	0.8	0.8	0.13	0.13	518 569 622 657 737
+coarse_step	coarse_step_0.0001*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+exact_ulps	exact_ulps_16	nan	nan	0.17	0.52	0.02	0.0266667	518 569 622 657 737
+exact_ulps	exact_ulps_64	nan	nan	0.38	0.6	0.06	0.06	518 569 622 657 737
+exact_ulps	exact_ulps_256	62	nan	0.72	0.73	0.13	0.13	518 569 622 657 737
+exact_ulps	exact_ulps_512*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+exact_ulps	exact_ulps_1024	39	nan	0.8	0.8	0.13	0.133333	518 569 622 657 737
+exact_exp_range	exact_exp_range_0	nan	nan	0.44	0.44	0.47	0.476667	518 569 622 657 737
+exact_exp_range	exact_exp_range_2	53	nan	0.73	0.73	0.18	0.21	518 569 622 657 737
+exact_exp_range	exact_exp_range_10*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+components	full*	45	nan	0.78	0.78	0.13	0.13	518 569 622 657 737
+components	no_fine	nan	nan	0.17	0.21	0.02	0.0233333	518 569 622 657 737
+components	no_exact	nan	nan	0	0.35	0.01	0.0166667	518 569 622 657 737
+components	no_pow2	nan	nan	0.44	0.44	0.47	0.476667	518 569 622 657 737
+components	one_finalist	nan	nan	0.47	0.48	0.07	0.07	518 569 622 657 737
