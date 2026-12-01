@@ -6,10 +6,104 @@
 \pagenumbering{arabic}
 \renewcommand*{\thepage}{A-\arabic{page}}
 
+% [CLAUDE] the whole appendix was drafted from the code in the repository; check it against the code
+\begin{claudetext}
+This appendix describes the parts of the repository in enough detail to repeat the experiments.
+The commands for the whole pipeline are given in Section~\ref{chap:reproducibility}.
+
 \section{Firmware}
+
+The firmware in \texttt{firmware/} is built on the ChipWhisperer SimpleSerial~v1 template for the
+\texttt{CWLITEARM} platform (STM32F303). The Makefile expects the ChipWhisperer firmware tree in
+\texttt{\$HOME/chipwhisperer/firmware/mcu} (variable \texttt{FIRMWAREPATH}).
+
+\begin{description}
+	\item[\texttt{network.c}, \texttt{network.h}] The feed-forward network. \texttt{init\_network()}
+	      allocates the layers ($7$, $5$, $4$ and $3$ neurons) and copies the weights,
+	      \texttt{forward()} computes the layers in order and \texttt{free\_network()} releases the
+	      memory. Every neuron sums the products of its weights and the activations of the previous
+	      layer, applies ReLU in the hidden layers and the sigmoid in the output layer. The attacked
+	      multiplication is marked with the comment \texttt{We are looking for THIS MULTIPLICATION}.
+	\item[\texttt{network\_config.h}] The fixed weights of the attacked network. The attacked weight
+	      is \texttt{lay1\_weights[0][0]} $=1.43$, stored as \texttt{0x3FB70A3D}. The analysis reads
+	      the ground truth directly from this file. The biases are zero.
+	\item[\texttt{main.c}] The two SimpleSerial commands:
+	      \begin{itemize}
+		      \item \texttt{'k'} (4 bytes): seeds \texttt{rand()} with the payload and draws every
+		            weight uniformly from $[-\mathtt{RANDOM\_WEIGHT\_MAX},\mathtt{RANDOM\_WEIGHT\_MAX}]
+		            =[-2,2]$. The profiling build stores the new weights. The attack build performs the
+		            same work but keeps the fixed weights. The reply is the attacked weight.
+		      \item \texttt{'p'} (16 bytes): bytes 0--3 hold the input $x$ as a little-endian
+		            \texttt{float}. The firmware builds the network, sets $x$ as the activation of the
+		            first input neuron and runs \texttt{forward()} between \texttt{trigger\_high()} and
+		            \texttt{trigger\_low()}.
+	      \end{itemize}
+\end{description}
+
+The build mode is a compile-time switch:
+\begin{minted}{bash}
+make PLATFORM=CWLITEARM CRYPTO_TARGET=NONE                   # profiling
+make PLATFORM=CWLITEARM CRYPTO_TARGET=NONE IS_ATTACK_MODE=1  # attack
+\end{minted}
+The flag is held in a \texttt{volatile} constant, so the compiler keeps both branches and both builds
+have the same code layout. The firmware uses the default \texttt{-mfloat-abi=soft}, so every
+floating-point operation is a call to a software routine.
 
 \section{Capture Script and Configuration}
 
-\section{Analysis Notebooks}
+\texttt{capture/capture.py} captures both datasets in one run. Its settings are in
+\texttt{capture/configs/cw\_config.py}:
+\begin{description}
+	\item[\texttt{NUM\_PROFILING\_TRACES}, \texttt{NUM\_ATTACK\_TRACES}] $50{,}000$ and $5{,}000$
+	      (0 skips a phase).
+	\item[\texttt{INPUT\_LOW}, \texttt{INPUT\_HIGH}] range of the uniform random inputs, $[-1,1]$.
+	\item[\texttt{BATCH\_SIZE}] number of traces captured with one seed, i.e., with one set of
+	      weights ($100$).
+	\item[\texttt{SEED}] seed of the host random generator ($148$), which draws all inputs and
+	      weight seeds.
+	\item[\texttt{PLATFORM}, \texttt{FW\_PATH}, \texttt{PROGRAMMER}] target, firmware file and
+	      programmer (\texttt{stm32f}).
+\end{description}
+
+For each phase the script runs \texttt{make clean} and \texttt{make} with the matching
+\texttt{IS\_ATTACK\_MODE}, flashes the target and runs $50$ dummy inferences. It then captures one
+trace per input. Before every batch it sends a new seed with \texttt{'k'}. The scope uses the
+ChipWhisperer default setup ($7.37$\,MHz target clock, ADC at four times the clock), $24{,}400$
+samples per trace and no decimation. The traces are stored as ChipWhisperer projects
+\texttt{data/raw/profile} and \texttt{data/raw/attack}.
+
+\section{Analysis Code}
+
+\begin{description}
+	\item[\texttt{preprocess.py}] Clips the raw projects to the analysed window (samples
+	      $0$--$1{,}000$) and saves \texttt{data/processed/\{profile,attack\}.npz}. It reads only the
+	      trace segments listed in the project file.
+	\item[\texttt{template\_attack.py}] The attack. \texttt{AttackConfig} holds every parameter, and
+	      its defaults are the configuration of the article. \texttt{TemplateAttack} selects the POIs,
+	      builds the three template sets and runs the coarse, fine and exact search.
+	      \texttt{success\_rate()} repeats the attack on random subsets of the attack traces.
+	\item[\texttt{ablation.py}] The ablation study. Each variant changes one \texttt{AttackConfig}
+	      field, and every variant is evaluated on the same random trace subsets. With
+	      \texttt{--heldout}, every fifth profiling batch (100 known weights) is attacked instead of
+	      the attack set and only the remaining $40{,}000$ traces are used for profiling. Results are
+	      written to \texttt{results/ablation/}, one tab-separated \texttt{.txt} file per sweep.
+	\item[\texttt{figures.py}] \texttt{plot()} writes a pgfplots figure and its data table.
+	\item[\texttt{TemplateDPA.ipynb}] The main walkthrough of the attack, which produces the figures
+	      of the article.
+	\item[\texttt{TemplateAttack.ipynb}, \texttt{LeakageAnalysis.ipynb}] A variant that profiles on the
+	      input only, and a check of where the input and the product leak.
+\end{description}
 
 \section{Data Formats}
+
+\begin{description}
+	\item[Raw projects] ChipWhisperer projects (\texttt{.cwp} and a \texttt{\_data} folder). In the
+	      profiling project \texttt{textin} is the pair (input, attacked weight), in the attack
+	      project only (input).
+	\item[\texttt{data/processed/*.npz}] NumPy archives with \texttt{traces} (\texttt{float32}, traces
+	      $\times$ $1{,}000$ samples), \texttt{textin} (\texttt{float64}, one row per trace) and
+	      \texttt{window} (the clipped sample range).
+	\item[Figure data] Tab-separated text files with a header row, the first column \texttt{x} and one
+	      column per curve. Standalone pgfplots files read them.
+\end{description}
+\end{claudetext}

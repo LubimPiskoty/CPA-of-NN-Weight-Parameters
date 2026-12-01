@@ -5,6 +5,32 @@
 
 \section*{Abstract}
 
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+Neural networks deployed on microcontrollers store their trained weights on a device that an
+attacker may hold physically. Power analysis can reveal these weights, but most known attacks are
+non-profiled and recover floating-point weights only up to a limited precision. This thesis studies
+the recovery of the exact IEEE-754 single-precision value of a weight.
+
+The target is a small feed-forward network on a ChipWhisperer-Lite with an STM32F303 (Arm
+Cortex-M4), compiled with software floating-point arithmetic. The attack targets the first
+multiplication of the inference, between an input chosen by the attacker and the first weight of
+the first layer. It is a profiled template attack. During profiling, $50{,}000$ traces are captured
+with known random weights. Five points of interest are selected by correlation, and Gaussian
+templates with a pooled covariance are built for Hamming-weight classes of the product. A
+hierarchical coarse, fine and exact search then increases the resolution of both the candidate grid
+and the leakage model, and the exact stage also tests the power-of-two look-alikes $\pm w\,2^j$ of
+the candidate.
+
+The attack recovered the fixed weight $1.43$ bit for bit. Over random subsets of the attack traces,
+it succeeds in $99\,\%$ of the cases with $171$ traces and in all cases from $263$ traces. An
+ablation study shows that all three search stages are needed. It was repeated on $100$ weights held
+out from profiling, where $12$ instead of $5$ points of interest raise the success rate at $100$
+traces from $78\,\%$ to $99\,\%$. The most frequent failure is the look-alike $w/2^8$, which differs
+from the true product in a single exponent bit. The results show that \texttt{float32} weights on
+such devices need protection against a profiled attacker.
+\end{claudetext}
+
 \newpage{}\thispagestyle{empty}
 
 \emptypage

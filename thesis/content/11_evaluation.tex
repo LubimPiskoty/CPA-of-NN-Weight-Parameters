@@ -5,6 +5,55 @@
 
 \section{Summary of Results}
 
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+\paragraph{RQ1.} The profiled template attack recovered the weight $1.43$ as the exact
+\texttt{float32} value \texttt{0x3FB70A3D}. Five of
+the six coarse finalists were look-alikes $\pm w^\star 2^j$, which only the exact stage resolves.
+On the first $1{,}000$ attack traces in acquisition order, the true weight outscores every wrong
+candidate after $427$ traces in the coarse stage, $497$ in the fine stage and $446$ in the exact
+stage~\cite{fillo2026guess}. The strongest competitors are again the power-of-two look-alikes;
+all $1{,}024$ neighboring \texttt{float32} values are outscored after only $7$ traces.
+
+\paragraph{RQ2.} Over $100$ random subsets of the attack traces, the attack succeeded in $99\,\%$ of
+the cases with $171$ traces and in all cases from $263$ traces.
+
+\paragraph{Publication.} The attack and these results were accepted at SPACE
+2026~\cite{fillo2026guess}. The reviewers asked for results on more weights and other devices, an
+ablation of the search, a comparison with existing attacks and a discussion of countermeasures. This
+thesis adds the ablation study and the held-out weights; the other points are future work.
+
+\paragraph{RQ3.} Every stage of the search is needed: without the fine or the exact stage the
+success rate stays at most $32\,\%$ even with $500$ traces. On the attack set, a coarse model
+with all $23$ fraction bits looked best, but on $100$ held-out weights it lowered the success rate
+at $100$ traces from $78\,\%$ to $74\,\%$; a configuration tuned on one weight can mislead. With
+$12$ instead of $5$ points of interest, $99\,\%$ of the held-out weights were recovered. The best
+values together ($12$ POIs, $12$ coarse and $17$ fine bits) need $25$ instead of $112$ traces for
+$90\,\%$ on the attack set and recover all held-out weights from $100$ traces.
+\end{claudetext}
+
 \section{Impact}
 
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+The weights of a neural network on a microcontroller are not protected against an attacker with
+physical access and a device of the same type. An exact copy reproduces the model without loss, so
+designers should treat the weights as secret data, like cryptographic keys, and consider
+countermeasures such as secure shuffling~\cite{puvskavc2025make} or garbled
+circuits~\cite{hashemi2022hwgn}.
+\end{claudetext}
+
 \section{Future Work}
+
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+\begin{itemize}
+	\item Compare the attack with non-profiled correlation attacks on the same traces.
+	\item Test the templates on a second board, since profiling and attack used the same one.
+	\item Capture attack sets with several fixed networks; the held-out weights come from the
+	      profiling session.
+	\item Attack deeper layers, whose inputs can be computed once the earlier weights are known.
+	\item Evaluate hardware floating point (\texttt{-mfloat-abi=hard}) and countermeasures such as
+	      masking and shuffling.
+\end{itemize}
+\end{claudetext}

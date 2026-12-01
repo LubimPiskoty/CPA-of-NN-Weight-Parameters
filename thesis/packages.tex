@@ -43,6 +43,15 @@
 % lscape.sty Produce landscape pages in a (mainly) portrait document.
 \usepackage{lscape}
 
+% [CLAUDE] Marker for text drafted by Claude (AI assistant). Every such block is printed in violet and tagged
+% with a "% [CLAUDE]" comment (grep for it). Rewrite the text in your own words and then remove the marker.
+% \claudemarkfalse prints the drafts in black, e.g. to check the final layout.
+\newif\ifclaudemark
+\claudemarktrue
+\definecolor{claudecolor}{RGB}{120,40,160}
+\newcommand{\claude}[1]{\ifclaudemark{\color{claudecolor}#1}\else#1\fi}
+\newenvironment{claudetext}{\ifclaudemark\color{claudecolor}\fi}{}
+
 % Custom commands
 \newcommand{\signaturespace}[2]{
 	% #1 = width of the dotted line

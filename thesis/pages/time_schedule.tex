@@ -10,25 +10,26 @@
 \pagenumbering{arabic}
 \renewcommand*{\thepage}{B-\arabic{page}}
 
-Do i even need to do this?
-\section{Winter Semester}
+% [CLAUDE] Yes, this appendix is required by FIIT (plan + how it was met). The dates below are taken
+% from the git history only; replace them with your real plan and correct what does not fit.
+\begin{claudetext}
+\section{Plan}
 
-\begin{tabular}{|l||l|}
-	\hline
-	Week & Task \\
-	\hline
-	     &      \\
-	\hline
-\end{tabular}
-
-\section{Summer Semester}
-
-\begin{tabular}{|l||l|}
-	\hline
-	Week & Task \\
-	\hline
-	     &      \\
-	\hline
-\end{tabular}
+\begin{description}
+	\item[July 2026] Study of power analysis and of attacks on neural networks. Project structure and
+	      the firmware of the target network.
+	\item[September 2026] First template attack on the multiplication of the first weight.
+	\item[End of September 2026] Profiling with randomized weights. Fixes of the capture script.
+	\item[October 2026] Final capture of the profiling and attack datasets, figures, first draft of
+	      the article and of the thesis structure.
+	\item[November 2026] Ablation study, remaining chapters of the thesis, final revision.
+\end{description}
 
 \section{Evaluation of the Work Plan}
+
+The plan was met in its main points. The firmware, the capture and the attack were finished by
+October 2026. The original plan was a correlation power analysis. It was replaced by a profiled
+template attack, and the profiling with random weights in batches was added at the end of
+September. The ablation study was not part of the first plan. It was added to explain which parts
+of the attack matter.
+\end{claudetext}

@@ -1,6 +1,6 @@
 % Draft switch: uncomment the next line to drop empty pages and let chapters start on any page.
 % Comment it out again for the final (print) version.
-\def\compactdraft{}
+% \def\compactdraft{}
 
 \include{values}
 
@@ -86,42 +86,37 @@
 	\include{content/01_introduction}
 	\emptypage
 
-	\include{content/02_problem_definition}
+	% [CLAUDE] restructured: FIIT order (web, 11/2026): one chapter "Problem definition and its solution" with the parts below as
+	% sections, then Zhodnotenie, References, Scientific part; the Slovak resume is the last part.
+	% \input instead of \include, so that the sections do not start on new pages.
+	\chapter{Problem Definition and Its Solution}
+	\label{chap:problem-solution}
+	\input{content/02_problem_definition}
+	\input{content/03_related_work}
+	\input{content/04_solution_overview}
+	\input{content/05_risk_assessment}
+	\input{content/06_reproducibility}
+	\input{content/07_sustainability}
+	\input{content/08_employability}
+	\input{content/09_teamwork}
+
+	\include{content/11_evaluation}
 	\emptypage
 
-	\include{content/03_related_work}
+	% Bibliography
+	\printbibliography[heading=references,segment=\therefsegment]
 	\emptypage
 
-	\include{content/04_solution_overview}
-	\emptypage
-
-	\include{content/05_risk_assessment}
-	\emptypage
-
-	\include{content/06_reproducibility}
-	\emptypage
-
-	\include{content/07_sustainability}
-	\emptypage
-
-	\include{content/08_employability}
-	\emptypage
-
-	\include{content/09_teamwork}
+	% [CLAUDE] AI-use statement after the references, as in earlier FIIT theses
+	\include{pages/ai_usage}
 	\emptypage
 
 	\include{content/10_scientific_part}
-	\emptypage
-
-	\include{content/11_evaluation}
 
 	\ifx\FIITlagEN\undefined
 	\else
 		\include{pages/resume}
 	\fi
-
-	% Bibliography
-	\printbibliography[heading=references,segment=\therefsegment]
 
 	% no page numbers for appendicies
 	\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}

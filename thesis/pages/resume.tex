@@ -4,6 +4,93 @@
 \begin{otherlanguage}{slovak}
 \chapter*{Resumé}
 \markboth{Resumé}{Resumé}
-\addcontentsline{toc}{chapter}{Resumé} 
+\addcontentsline{toc}{chapter}{Resumé}
+
+% [CLAUDE] drafted text, rewrite in your own words (FIIT: ~10 % of the thesis length)
+\begin{claudetext}
+\section*{Motivácia a cieľ}
+
+Neurónové siete sa čoraz častejšie nasadzujú priamo na malé vstavané zariadenia, napríklad na
+mikrokontroléry v senzoroch. Natrénované váhy siete majú hodnotu: obsahujú znalosti získané z dát a
+z nákladného trénovania a často sa považujú za duševné vlastníctvo. Útočník, ktorý má zariadenie
+fyzicky k dispozícii, však môže merať jeho spotrebu. Spotreba čipu závisí od spracúvaných dát, čo sa
+pri útokoch na kryptografické kľúče využíva od práce Kochera a kol.~\cite{kocher1999differential}.
+Rovnaký princíp platí aj pre váhy neurónovej siete~\cite{batina2019csi,lehocky2025side}.
+
+Doterajšie útoky na váhy sú väčšinou neprofilované a založené na korelačnej analýze spotreby (CPA).
+Váhy vo formáte s pohyblivou rádovou čiarkou získavajú len s obmedzenou presnosťou alebo s malou
+chybou~\cite{batina2019csi,puvskavc2025make,joud2022practical}. Bitovo presné získanie váhy bolo ukázané iba za
+silnejších predpokladov, napríklad pomocou vkladania chýb~\cite{breier2021sniff}. Cieľom práce je
+zistiť, či útočník, ktorý vlastní zariadenie rovnakého typu, dokáže z meraní spotreby získať presnú
+32-bitovú hodnotu váhy typu \texttt{float32}, koľko meraní na to potrebuje a ktoré časti útoku o tom
+rozhodujú.
+
+\section*{Model útočníka a experimentálne nastavenie}
+
+Útočník pozná architektúru siete a miesto cieľového násobenia, volí vstup $x$ prvého neurónu a meria
+spotrebu počas inferencie. Na profilovanie má zariadenie rovnakého typu, do ktorého môže nahrať
+ľubovoľné váhy. Na napadnutom zariadení sú všetky váhy pevné a neznáme. V experimentoch je
+profilovacie aj napadnuté zariadenie tá istá doska, ktorá sa medzi fázami preprogramuje.
+
+Cieľom je doska ChipWhisperer-Lite s mikrokontrolérom STM32F303 (Arm Cortex-M4). Beží na nej
+dopredná sieť so štyrmi vrstvami so $7$, $5$, $4$ a $3$ neurónmi. Napáda sa prvá váha prvej plne
+prepojenej vrstvy $w^\star$, ktorá má hodnotu $1{,}43$ (\texttt{0x3FB70A3D}). Prvé násobenie inferencie
+je $v=\mathrm{float32}(w^\star x)$. Firmvér je preložený s \texttt{-mfloat-abi=soft}, takže násobenie
+vykonáva softvérová knižničná rutina s celočíselnými inštrukciami. Profilovacia sada obsahuje
+$50{,}000$ stôp. Všetky váhy sa v nej náhodne menia z intervalu $[-2,2]$ po každých $100$ stopách,
+takže obsahuje $500$ rôznych konfigurácií siete. Útočná sada obsahuje $5{,}000$ stôp s pevnými
+váhami. Analyzuje sa prvých $1{,}000$ vzoriek každej stopy, ktoré obsahujú cieľové násobenie.
+
+\section*{Navrhnutý útok}
+
+Únik sa modeluje Hammingovou váhou znamienka, exponentu a horných bitov mantisy súčinu $v$. Body
+záujmu (POI) sú vzorky s najvyššou absolútnou Pearsonovou koreláciou s Hammingovou váhou celého
+súčinu. Vybralo sa päť POI vzdialených aspoň $20$ vzoriek, s koreláciou medzi $0{,}74$ a $0{,}93$. Pre
+každú triedu Hammingovej váhy sa odhadne stredná hodnota vektora vzoriek v POI a jedna spoločná
+(pooled) kovariančná matica~\cite{choudary2014efficient}. Tak vznikajú gaussovské templaty. Triedy s
+menej ako $30$ profilovacími stopami dostanú strednú hodnotu lineárnou extrapoláciou z ostatných
+tried.
+
+Pri útoku sa pre každého kandidáta $\hat{w}$ vypočíta hypotetická trieda súčinu
+$\mathrm{float32}(\hat{w}x_i)$ a sčítajú sa logaritmické vierohodnosti všetkých stôp. Úplné
+prehľadanie $2^{32}$ hodnôt nie je praktické, preto útok postupuje v troch fázach. Hrubá fáza prehľadá
+interval $[-2,2]$ s krokom $10^{-4}$ a modelom so $17$ bitmi a ponechá šesť najlepších kandidátov.
+Jemná fáza ich spresní s krokom $10^{-6}$ a modelom s $23$ bitmi. Presná fáza ohodnotí susedné
+hodnoty \texttt{float32} v rozsahu $\pm512$ ULP celým $32$-bitovým modelom. Hodnoty $\pm\hat{w}\,2^j$
+majú rovnaké bity mantisy ako $\hat{w}$ a ich súčiny sa líšia len v znamienku a exponente. Hrubý a
+jemný model ich preto spoľahlivo nerozlíšia, a tak presná fáza skúša aj obe znamienka a mocniny
+dvojky $2^j$ pre $j\in\{-10,\ldots,10\}$.
+
+\section*{Výsledky}
+
+Na prvých $1{,}000$ útočných stopách útok získal hodnotu $1{,}4299999$, ktorá sa s pravou váhou
+zhoduje bit po bite. Päť zo šiestich finalistov hrubej fázy bolo dvojníkmi pravej váhy
+($w^\star/2$, $w^\star/4$, $w^\star/8$, $w^\star/16$, $-w^\star$), čo potvrdzuje, že presná fáza je
+potrebná. Úspešnosť sa merala na $100$ náhodných podmnožinách útočných stôp
+(metrika podľa~\cite{standaert2009unified}). Útok dosahuje bitovo presnú úspešnosť $64\,\%$ pri
+$38$ stopách, $99\,\%$ pri $171$ stopách a $100\,\%$ od $263$ stôp.
+
+Ablačná štúdia menila vždy jeden parameter útoku a ostatné ponechala. Všetky tri fázy sú potrebné:
+bez jemnej fázy dosiahne útok pri $500$ stopách len $32\,\%$, bez presnej fázy $9\,\%$ a bez
+kandidátov $\pm\hat{w}\,2^j$ $72\,\%$. Útočná sada obsahuje iba jednu váhu, preto sa štúdia
+zopakovala aj na $100$ váhach z profilovacích dát, ktoré sa nepoužili na tvorbu templatov. Na
+útočnej sade sa zdala najlepšia hrubá fáza so všetkými $23$ bitmi, na ďalších váhach však znížila
+úspešnosť pri $100$ stopách zo $78\,\%$ na $74\,\%$. Na oboch sadách pomohlo viac bodov záujmu:
+s $12$ POI útok získal $99\,\%$ váh zo $100$ stôp. Najlepšie hodnoty spolu ($12$ POI, $12$ bitov
+hrubej a $17$ bitov jemnej fázy) potrebujú pre $90\,\%$ úspešnosť $25$ namiesto $112$ stôp a
+získajú všetky odložené váhy zo $100$ stôp.
+Najčastejšou chybou je dvojník $w^\star/2^8$, ktorého súčin sa od pravého líši iba v jednom bite
+exponentu, a preto má takmer pri každej stope Hammingovu váhu presne o jednu nižšiu.
+
+\section*{Zhodnotenie}
+
+Práca ukazuje, že profilovaný template útok dokáže z niekoľkých stoviek meraní spotreby získať
+presnú hodnotu váhy \texttt{float32} na mikrokontroléri so softvérovou aritmetikou. Váhy neurónových
+sietí na takých zariadeniach preto nie sú chránené pred fyzickým útočníkom. Výsledky platia pre jednu
+dosku, jednu sieť a prvú váhu, ktorej vstup útočník volí. Profilovanie a útok prebehli na tej istej
+doske. Ďalšia práca by mala overiť prenositeľnosť templatov na iné zariadenie, útok na váhy v
+hlbších vrstvách a účinnosť protiopatrení, napríklad bezpečného premiešavania
+výpočtov~\cite{puvskavc2025make}.
+\end{claudetext}
 
 \end{otherlanguage}

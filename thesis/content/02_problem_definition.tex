@@ -1,9 +1,49 @@
-\chapter{Problem Definition}
+\section{Problem Definition}
 \label{chap:problem}
 % FIIT: the specific problem and what the solution targets; 1--1.5 pages.
 
-\section{Side-Channel Leakage of Neural Network Parameters}
+\subsection{Side-Channel Leakage of Neural Network Parameters}
 
-\section{Threat Model}
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+During inference, every neuron multiplies its inputs by its weights. On a microcontroller, these
+operations run as ordinary instructions whose power consumption depends on the processed
+data~\cite{kocher1999differential}, and power traces can reveal the architecture, the inputs and the
+weights of a network~\cite{batina2019csi,wei2018iknow,joud2022practical}. Puškáč et
+al.~\cite{puvskavc2025make} recovered floating-point weights on an Arm Cortex-M4 with correlation
+power analysis, to a precision of $0.01$.
 
-\section{Research Questions}
+The weights in this work are IEEE-754 single-precision numbers~\cite{IEEE754}. A \texttt{float32}
+value has $2^{32}$ bit patterns, so candidates cannot be tested one by one, and correlation attacks
+usually recover the weight only up to a fixed precision~\cite{batina2019csi,puvskavc2025make} or
+with a higher but not exact precision~\cite{joud2022practical,nozaki2024power}. The specific problem is to recover the exact bit pattern of one
+first-layer weight $w^\star$ from the power consumption of the software multiplication
+$\mathrm{float32}(w^\star x)$ with a known input $x$. The work started as a correlation power
+analysis, as its title says, and became a profiled template attack
+(Section~\ref{sec:justification}).
+\end{claudetext}
+
+\subsection{Threat Model}
+
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+The attacker is profiled~\cite{chari2002template}. The attacker knows the network architecture and
+the position of the targeted multiplication, chooses the input $x$ of the first neuron and measures
+the power consumption of every inference. The attacker also owns a device of the same type that can
+be programmed with chosen weights. On the attacked device, all weights are fixed and unknown, and
+the attacker can neither read its memory nor inject faults. In the experiments, both roles are
+played by the same board, reprogrammed between the two phases.
+\end{claudetext}
+
+\subsection{Research Questions}
+
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+\begin{description}
+	\item[RQ1] Can a profiled template attack recover a \texttt{float32} weight bit for bit from
+	      power traces of a software floating-point multiplication?
+	\item[RQ2] How many attack traces does it need?
+	\item[RQ3] Which parts of the attack determine this number, and does the answer hold for other
+	      weights?
+\end{description}
+\end{claudetext}

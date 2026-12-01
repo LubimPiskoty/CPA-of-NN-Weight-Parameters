@@ -9,4 +9,23 @@
 % standalone file \href{run:journal/main.pdf}{\texttt{journal/main.pdf}}; the PDF inclusion keeps
 % the pages but not their internal link annotations.
 
+% [CLAUDE] drafted text, rewrite in your own words; confirm the wording with the supervisor
+\begin{claudetext}
+This chapter is the article \emph{Guess My Weight: Profiled Side-Channel Recovery of Floating-Point
+Neural-Network Weights} by T.~L.~Fillo, J.~Mikulec, A.~Baksi, J.~Breier and X.~Hou, accepted at the
+16th International Conference on Security, Privacy and Applied Cryptographic Engineering
+(SPACE 2026)~\cite{fillo2026guess}. The author of this thesis came up with the approach, implemented
+it and carried out the experiments.
+
+The version in this chapter differs from the accepted one:
+\begin{itemize}
+	\item it is shortened to the FIIT limit of 3,500 words, and the analysis of candidate convergence
+	      is left out,
+	\item it adds an ablation study of the attack and an evaluation on 100 held-out weights
+	      (Section~V-D of the article).
+\end{itemize}
+The added parts follow the reviews of the conference, which asked for an ablation of the search
+strategy and for results on more than one weight.
+\end{claudetext}
+
 \includepdf[pages=-,pagecommand={\thispagestyle{empty}},link,linkname=journal]{journal/main.pdf}

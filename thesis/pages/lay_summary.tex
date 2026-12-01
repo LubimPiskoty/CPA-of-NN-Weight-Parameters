@@ -5,6 +5,30 @@
 
 \section*{Lay Summary}
 
+% [CLAUDE] drafted text, rewrite in your own words
+\begin{claudetext}
+Many small electronic devices, such as sensors and wearables, now contain a neural network: a
+program that has learned a task, for example recognising a sound, from large amounts of data. What
+the network has learned is stored in thousands of numbers called weights. Training them costs time,
+money and data, so a company that builds such a device usually wants to keep its weights secret.
+
+An electronic chip uses slightly more or less power depending on the numbers it is working with.
+Someone who has the device in their hands can measure this power with cheap equipment and use the
+measurements to guess the secret numbers. Such attacks have been used against encryption keys for
+more than twenty years. This thesis asks whether they also work against the weights of a neural
+network stored as ordinary computer decimal numbers.
+
+We built a small neural network on a common microcontroller and measured its power while it was
+computing. First, we programmed our own copy of the device with weights we knew and recorded how its
+power depends on them. With this knowledge we then attacked a device with an unknown weight. Our
+method finds the weight exactly, to the last bit, after a few hundred measurements. We also tested which parts of the method matter most and how it
+behaves for many different weights.
+
+The results show that weights in such devices are not safe from a physical attacker, and that
+designers of devices which run neural networks should protect them, as is already done for
+encryption.
+\end{claudetext}
+
 \newpage{}\thispagestyle{empty}
 
 \emptypage

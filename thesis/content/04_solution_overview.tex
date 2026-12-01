@@ -1,7 +1,7 @@
-\chapter{Solution Overview}
+\section{Solution Overview}
 \label{chap:solution}
 
-\section{Target Platform}
+\subsection{Target Platform}
 \label{sec:target-platform}
 
 Power traces are measured on a ChipWhisperer-Lite board with an
@@ -23,7 +23,7 @@ multiplication runs as a software routine that processes the sign,
 exponent and fraction bits with integer instructions, even though the
 MCU has a hardware FPU.
 
-\section{Leakage Model}
+\subsection{Leakage Model}
 \label{sec:leakage-model}
 
 A single-precision number~\cite{IEEE754} consists of a sign bit, $8$ exponent bits and
@@ -38,7 +38,7 @@ Three resolutions are used: coarse ($m=17$, $18$ classes), fine
 bits tolerate small errors in the candidate weight, while more bits make
 the model more selective.
 
-\section{Profiled Attack}
+\subsection{Profiled Attack}
 \label{sec:attack}
 
 \paragraph{Profiling.}
@@ -68,7 +68,7 @@ accumulated over the attack traces:
 \end{equation}
 The candidate with the highest $L(\hat{w})$ is the recovered weight.
 
-\section{Hierarchical Weight Recovery}
+\subsection{Hierarchical Weight Recovery}
 \label{sec:hierarchical-recovery}
 
 Evaluating all $\approx 2^{32}$ \texttt{float32} values is impractical,
@@ -100,14 +100,15 @@ their products differ from the true one only in the sign and exponent
 bits, and the coarse and fine models cannot reliably separate them. The
 exact stage therefore also tries both signs and the scalings $2^j$,
 $j\in\{-10,\ldots,10\}$, within $[-2,2]$. The experimental results are
-given in Chapter~\ref{chap:scientific}.
+given in Chapter~\ref{chap:scientific}\claude{, an extended version of our paper accepted at
+SPACE 2026~\cite{fillo2026guess}}. % [CLAUDE] citation of own paper
 
-\section{Justification of the Chosen Approach}
+\subsection{Justification of the Chosen Approach}
 \label{sec:justification}
 
 \paragraph{Template attack.}
 Previous parameter-recovery attacks on neural networks are mostly
-non-profiled and based on CPA or CEMA~\cite{batina2019csi,
+non-profiled and based on CPA or CEMA~\cite{puvskavc2025make, lehocky2025side, batina2019csi, % [CLAUDE] first two citations added
 	joud2022practical, nozaki2024power}: they correlate one hypothetical
 leakage value with each sample of the trace. Template attacks were so
 far applied to neural networks mainly for input

@@ -1,4 +1,4 @@
-\chapter{Risk Assessment}
+\section{Risk Assessment}
 \label{chap:risks}
 % FIIT: SWOT analysis and mitigation strategies; ~1 page.
 
@@ -7,8 +7,8 @@ Exact \texttt{float32} recovery ($100\,\%$ success from $263$ attack traces),
 inexpensive hardware, and public code and data.
 
 \paragraph{Weaknesses.}
-Only one weight is attacked, on one unprotected target using software
-floating-point, and profiling and attack share a board.
+Only one weight is attacked\claude{ (100 further weights are tested only on held-out profiling data)}, on one unprotected target using software
+floating-point, and profiling and attack share a board. % [CLAUDE] parenthesis added
 
 \paragraph{Opportunities.}
 Extension to more weights and devices, and evaluation of countermeasures.
@@ -20,5 +20,6 @@ against deployed models.
 \paragraph{Mitigation.}
 Results are claimed only for the evaluated setting, and template transfer to a
 second board is left as future work. Stored traces and pinned library versions keep the
-analysis runnable without the board (Chapter~\ref{chap:reproducibility}). The
+analysis runnable without the board (\claude{Section}~\ref{chap:reproducibility}) % [CLAUDE] Chapter -> Section after restructuring
+. The
 attack targets only our own test network, to help designers protect devices.
